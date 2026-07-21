@@ -140,7 +140,7 @@ configs/        Emniyet sözleşmesi profilleri
 src/            FastAPI, simülasyon, parser, safety, sürü ve arayüz
 tests/          Birim, API ve davranış testleri
 docs/           Kurulum, prompt havuzu, doğrulama ve raporlar
-scripts/        Teslim paketi ve kanıt üretim yardımcıları
+scripts/        Teslim, kanıt ve opsiyonel PDF rapor üretim yardımcıları
 ```
 
 Bu açık kaynak kopyaya API anahtarları, çalışma kayıtları, geçici kanıtlar ve

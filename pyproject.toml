@@ -24,6 +24,9 @@ dependencies = [
 dev = [
     "pytest>=8.2",
 ]
+report = [
+    "reportlab>=4.0",
+]
 
 [project.scripts]
 iha = "iha_pilot_asistani.cli:app"
