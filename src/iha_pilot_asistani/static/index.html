@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İHA Görev Kontrol Masası</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/app.css?v=20260719-e2e8" />
+</head>
+<body data-mobile-tab="command">
+  <div class="appShell">
+    <header class="topBar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">SAHA</div>
+          <div>
+            <h1>İHA Görev Kontrol Masası</h1>
+          </div>
+        </div>
+    </header>
+
+    <nav class="mobileTabs" aria-label="Mobil konsol sekmeleri">
+      <button class="active" type="button" data-mobile-tab="command">Komut</button>
+      <button type="button" data-mobile-tab="decision">Karar</button>
+      <button type="button" data-mobile-tab="field">Saha</button>
+      <button type="button" data-mobile-tab="telemetry">Telemetri</button>
+      <button type="button" data-mobile-tab="log">Kayıt</button>
+    </nav>
+
+    <main class="missionLab">
+      <aside class="controlRail">
+        <section class="commandSection">
+          <div class="sectionTitle">
+            <span class="eyebrow">Görev girişi</span>
+            <h2>Komut ve Rota Masası</h2>
+          </div>
+          <textarea id="command" spellcheck="false" aria-label="Doğal dil görev komutu" placeholder="Örnek: 10 metreye kalk, 20 metre ileri git">10 metreye kalk</textarea>
+          <div class="commandActions">
+            <button class="primary" id="send" type="button">Görevi analiz et</button>
+            <button id="preview" type="button">Önizle</button>
+            <button id="reset" type="button">Simülasyonu sıfırla</button>
+          </div>
+          <div class="confirmActions" id="confirmActions">
+            <button class="primary confirm" id="confirmBtn" type="button">Görevi onayla</button>
+            <button class="danger" id="cancelBtn" type="button">Onayı iptal et</button>
+          </div>
+        </section>
+
+        <section class="mapInfoPanel">
+          <div class="sectionTitle">
+            <span class="eyebrow">Saha rehberi</span>
+            <h2>Saha Hedefleri</h2>
+          </div>
+          <div class="mapNameList" id="mapNameList" aria-label="Harita isim listesi"></div>
+          <div class="mapTargetList" id="mapTargetList"></div>
+          <div class="mapTargetActions">
+            <button id="clearMapTargets" type="button">Noktaları temizle</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="simulationDeck">
+        <div class="simHeader">
+          <div>
+            <span class="eyebrow">Saha atlası</span>
+            <h2>3B İlçe ve Taktik Harita</h2>
+          </div>
+          <div class="sceneLegend">
+            <span><i class="dot drone"></i>İHA</span>
+            <span><i class="dot home"></i>Kalkış</span>
+            <span title="Yollar"><i class="dot road"></i>Yol</span>
+            <span><i class="dot green"></i>Park / ağaçlık</span>
+            <span><i class="dot nofly"></i>Hassas alan</span>
+            <span><i class="dot obstacle"></i>Rota engeli</span>
+            <span><i class="dot swarm"></i>Sürü</span>
+            <span><i class="dot payload"></i>Faydalı yük</span>
+          </div>
+          <div class="sceneTools" aria-label="Saha inceleme bağlantıları">
+            <a class="inspectLink" href="/inspect/3d" target="_blank" rel="noopener">3B sahayı aç</a>
+            <a class="inspectLink" href="/inspect/2d" target="_blank" rel="noopener">2B haritayı aç</a>
+          </div>
+        </div>
+
+        <div class="sceneWrap">
+          <div id="scene3d" class="scene3d" aria-label="3D İHA simülasyon sahası"></div>
+          <div class="sceneHud">
+            <div><span>3B Konum</span><strong id="position">0.0, 0.0, 0.0 m</strong></div>
+            <div><span>Hedef</span><strong id="target">Yok</strong></div>
+            <div><span>Risk</span><strong id="hudRisk">Risk analizi yapılmadı</strong></div>
+          </div>
+        </div>
+
+        <div class="lowerDeck">
+          <section class="tacticalMap">
+            <div class="miniHeader">
+              <div class="miniHeaderTitle">
+                <h3>2B Görev Krokisi</h3>
+              </div>
+              <div class="miniLegend" aria-label="2B harita katmanları">
+                <span><i class="legendMark drone"></i>İHA</span>
+                <span><i class="legendMark route"></i>Rota</span>
+                <span><i class="legendMark target"></i>Hedef</span>
+                <span><i class="legendMark warning"></i>Rota engeli</span>
+              </div>
+            </div>
+            <canvas id="map2d" width="720" height="360"></canvas>
+          </section>
+        </div>
+      </section>
+
+      <aside class="inspectorRail">
+        <section class="telemetryPanel">
+          <div class="sectionTitle">
+            <span class="eyebrow">Telemetri</span>
+            <h2 id="primaryTelemetryTitle">Seçili İHA Telemetrisi</h2>
+          </div>
+          <div class="metricGrid memberMetricGrid">
+            <div class="metric"><span>İHA</span><strong id="memberIdMetric">-</strong></div>
+            <div class="metric"><span>ROL / DURUM</span><strong id="memberRoleMetric">-</strong></div>
+            <div class="metric"><span>3B KONUM</span><strong id="memberPositionMetric">-</strong></div>
+            <div class="metric batteryMetric"><span>BATARYA</span><strong id="memberBatteryMetric">-</strong></div>
+            <div class="metric"><span>AĞ</span><strong id="memberNetworkMetric">-</strong></div>
+            <div class="metric"><span>HIZ / YATIŞ</span><strong id="memberMotionMetric">-</strong></div>
+            <div class="metric"><span>HEDEF</span><strong id="memberTargetMetric">-</strong></div>
+            <div class="metric"><span>PAYLOAD</span><strong id="memberPayloadMetric">-</strong></div>
+          </div>
+        </section>
+
+        <section class="decisionPanel">
+          <div class="sectionTitle">
+            <span class="eyebrow">Karar notu</span>
+            <h2>Emniyet Değerlendirmesi</h2>
+          </div>
+          <div id="decision" class="decisionCard plain" aria-live="polite">
+            <div class="plainDecisionTop">
+              <span class="decisionStateChip">Hazır</span>
+              <strong>Görev komutu bekleniyor</strong>
+            </div>
+            <div class="plainDecisionChips">
+              <span>Intent</span>
+              <span>Kural</span>
+            <span>Rota kontrolü</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="operationPanel">
+          <div class="sectionTitle">
+            <span class="eyebrow">Operasyon</span>
+            <h2>Görev Kontrol Panelleri</h2>
+          </div>
+          <div class="opsTabs" aria-label="Operasyon panel sekmeleri">
+            <button class="active" type="button" data-ops-tab="decision">Karar</button>
+            <button type="button" data-ops-tab="crisis">Kriz</button>
+            <button type="button" data-ops-tab="teams">Ekipler</button>
+            <button type="button" data-ops-tab="certificates">Sertifika</button>
+            <button type="button" data-ops-tab="mission">Görev Grafiği</button>
+            <button type="button" data-ops-tab="battery">Batarya</button>
+          </div>
+
+          <div class="opsPane active" data-ops-panel="decision">
+            <div class="opsDecisionSummary" id="opsDecisionSummary"></div>
+          </div>
+
+          <div class="opsPane" data-ops-panel="crisis">
+            <div class="crisisButtons" id="crisisButtons">
+              <button type="button" data-crisis-event="motor_fault">Motor arızası</button>
+              <button type="button" data-crisis-event="gps_drift">GPS sapması</button>
+              <button type="button" data-crisis-event="sensor_fault">Sensör arızası</button>
+              <button type="button" data-crisis-event="payload_fault">Payload arızası</button>
+              <button type="button" data-crisis-event="leader_loss">Lider kaybı</button>
+            </div>
+            <div class="opsList" id="crisisEventList"></div>
+          </div>
+
+          <div class="opsPane" data-ops-panel="teams">
+            <div class="formationControl">
+              <label>
+                <span>Formasyon</span>
+                <select id="formationType">
+                  <option value="v_shape">V düzeni</option>
+                  <option value="line">Çizgi</option>
+                  <option value="grid">Grid</option>
+                  <option value="orbit">Orbit</option>
+                  <option value="search_sweep">Arama taraması</option>
+                  <option value="escort">Refakat</option>
+                  <option value="return_column">Dönüş kolonu</option>
+                  <option value="distributed_flock">Dağıtık boid akışı</option>
+                </select>
+              </label>
+              <label>
+                <span>Aralık <b id="formationSpacingValue">18 m</b></span>
+                <input id="formationSpacing" type="range" min="6" max="40" step="1" value="18" />
+              </label>
+              <button id="applyFormation" type="button">Formasyonu uygula</button>
+              <div class="formationScopeHint" id="formationScopeHint"></div>
+            </div>
+            <div class="upperTeamBuilder">
+              <label>
+                <span>Üst ekip adı</span>
+                <input id="upperGroupName" type="text" maxlength="32" autocomplete="off" placeholder="Örn: Saha-Üst" />
+              </label>
+              <button id="createUpperGroup" type="button">Üst ekip oluştur</button>
+            </div>
+            <div class="upperGroupChoices" id="upperGroupChoices"></div>
+            <div class="teamTree" id="teamHierarchy"></div>
+          </div>
+
+          <div class="opsPane" data-ops-panel="certificates">
+            <div class="opsSubhead">Bekleyen onaylar</div>
+            <div class="opsList" id="pendingConfirmations"></div>
+            <div class="opsSubhead">Son sertifikalar</div>
+            <div class="opsList" id="certificateList"></div>
+            <div class="replayResult" id="replayResult"></div>
+          </div>
+
+          <div class="opsPane" data-ops-panel="mission">
+            <div class="missionGraph" id="missionGraph"></div>
+          </div>
+
+          <div class="opsPane" data-ops-panel="battery">
+            <div class="batteryCrisisList" id="batteryCrisisList"></div>
+          </div>
+        </section>
+
+        <section class="swarmPanel">
+          <div class="sectionTitle">
+            <span class="eyebrow">Filo telemetrisi</span>
+            <h2>İHA Telemetri ve Seçim</h2>
+          </div>
+          <div class="swarmSelectionTools">
+            <div>
+              <h3>Seçim ve Liderlik</h3>
+            </div>
+            <div class="swarmGroupBuilder" aria-label="Görev grubu oluşturma">
+              <label for="swarmGroupName">
+                <span>Grup adı</span>
+                <input id="swarmGroupName" type="text" maxlength="32" autocomplete="off" placeholder="Örn: Keşif Takımı" />
+              </label>
+              <button id="swarmCreateGroup" type="button" disabled>Grup oluştur</button>
+            </div>
+            <div class="swarmGroupList" id="swarmGroupList" aria-label="Kayıtlı görev grupları"></div>
+            <div class="swarmSelectionActions">
+              <button id="swarmSelectAll" type="button">Tümünü seç</button>
+              <button id="swarmClearSelection" type="button">Temizle</button>
+              <button id="swarmMakeLeader" type="button" disabled>Ana lider</button>
+              <button id="swarmRecordSelected" type="button" disabled>Kayıt</button>
+              <button id="swarmPhotoSelected" type="button" disabled>Foto</button>
+            </div>
+          </div>
+          <div class="swarmTelemetryGrid" id="swarmMembers" aria-label="İHA telemetri kartları"></div>
+        </section>
+
+        <section class="logPanel">
+          <div class="sectionTitle">
+            <span class="eyebrow">Olay defteri</span>
+            <h2>Operasyon Kayıtları</h2>
+          </div>
+          <div class="logList" id="logs"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="/static/app.js?v=20260720-gui2"></script>
+</body>
+</html>

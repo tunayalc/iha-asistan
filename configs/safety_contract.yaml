@@ -1,0 +1,36 @@
+contract_id: iha-safety-contract
+profile: strict_demo
+version: 1.1.0
+description: Sıkı anonim ilçe görev emniyeti profili.
+updated_at: 2026-06-23
+limits:
+  max_altitude_m: 30
+  max_distance_from_home_m: 420
+battery:
+  min_takeoff_battery: 25
+  rtl_threshold: 30
+  critical_land: 15
+confirmation:
+  required_actions: []
+  ttl_seconds: 600
+geofence:
+  type: circle
+  center: [-156, -42]
+  radius: 420
+no_fly_zones:
+  - name: Okul Hassas Bölgesi
+    type: circle
+    center: [-96, 8]
+    radius: 24
+  - name: Kreş Hassas Bölgesi
+    type: circle
+    center: [48, 56]
+    radius: 24
+  - name: Klinik Hassas Bölgesi
+    type: circle
+    center: [96, 8]
+    radius: 20
+  - name: Sağlık Merkezi Hassas Bölgesi
+    type: circle
+    center: [-48, 56]
+    radius: 20

@@ -1,0 +1,36 @@
+contract_id: iha-safety-contract
+profile: competition_demo
+version: 1.0.0
+description: Yarışma modu için daha yüksek batarya marjlı anonim ilçe profili.
+updated_at: 2026-06-23
+limits:
+  max_altitude_m: 25
+  max_distance_from_home_m: 360
+battery:
+  min_takeoff_battery: 35
+  rtl_threshold: 40
+  critical_land: 18
+confirmation:
+  required_actions: []
+  ttl_seconds: 480
+geofence:
+  type: circle
+  center: [-156, -42]
+  radius: 360
+no_fly_zones:
+  - name: Okul Hassas Bölgesi
+    type: circle
+    center: [-96, 8]
+    radius: 24
+  - name: Kreş Hassas Bölgesi
+    type: circle
+    center: [48, 56]
+    radius: 24
+  - name: Klinik Hassas Bölgesi
+    type: circle
+    center: [96, 8]
+    radius: 20
+  - name: Sağlık Merkezi Hassas Bölgesi
+    type: circle
+    center: [-48, 56]
+    radius: 20

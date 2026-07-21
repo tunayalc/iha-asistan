@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>İHA Saha İnceleme</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/inspect.css?v=20260629-rtl1" />
+</head>
+<body>
+  <header class="inspectBar">
+    <div>
+      <span class="eyebrow" id="viewKind">Saha inceleme</span>
+      <h1 id="viewTitle">Saha yükleniyor</h1>
+    </div>
+    <nav>
+      <a href="/" rel="noopener">Ana ekrana dön</a>
+      <a href="/inspect/3d" id="open3d">3B</a>
+      <a href="/inspect/2d" id="open2d">2B</a>
+    </nav>
+  </header>
+  <main class="inspectStage">
+    <section id="stage3d" class="stagePanel">
+      <div class="inspectStageStatus" data-stage-status>Görünen filo bilgisi yükleniyor.</div>
+      <div class="inspectOrbitPanel" aria-label="3B kamera açıları">
+        <button type="button" data-camera-preset="iso" title="Serbest kamera: sahneyi çapraz açıdan göster">İzometrik</button>
+        <button type="button" data-camera-preset="top" title="Serbest kamera: sahneyi üstten göster">Üst</button>
+        <button type="button" data-camera-preset="side" title="Serbest kamera: sahneyi yandan göster">Yan</button>
+        <button type="button" data-camera-preset="drone" title="Serbest kamera: aktif İHA çevresine odaklan">İHA</button>
+        <button type="button" data-camera-preset="reset" title="Serbest kamerayı başlangıç açısına al">Sıfırla</button>
+      </div>
+      <div id="inspectScene3d" class="inspectScene3d" aria-label="Tam ekran 3B saha"></div>
+    </section>
+    <section id="stage2d" class="stagePanel">
+      <div class="inspectStageStatus" data-stage-status>Görünen filo bilgisi yükleniyor.</div>
+      <canvas id="inspectMap2d" aria-label="Tam ekran 2B taktik harita"></canvas>
+    </section>
+    <aside class="inspectHud">
+      <section class="inspectMemberPanel">
+        <div class="inspectMemberHeader">
+          <span>Aktif İHA Telemetrisi</span>
+          <strong id="inspectMemberTitle">-</strong>
+        </div>
+        <div class="inspectMemberGrid">
+          <div><span>İHA</span><strong id="inspectMemberId">-</strong></div>
+          <div><span>Rol / durum</span><strong id="inspectMemberRole">-</strong></div>
+          <div><span>3B konum</span><strong id="inspectMemberPosition">-</strong></div>
+          <div><span>Batarya</span><strong id="inspectMemberBattery">-</strong></div>
+          <div><span>Ağ</span><strong id="inspectMemberNetwork">-</strong></div>
+          <div><span>Hız / yatış</span><strong id="inspectMemberMotion">-</strong></div>
+          <div><span>Hedef</span><strong id="inspectMemberTarget">-</strong></div>
+          <div><span>Payload</span><strong id="inspectMemberPayload">-</strong></div>
+        </div>
+        <div class="inspectContextLine" id="inspectContextLine">Saha bağlamı yükleniyor.</div>
+      </section>
+      <section class="inspectInfo">
+        <h2>Saha İsimleri</h2>
+        <div id="inspectNameList" class="inspectNameList"></div>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="/static/inspect.js?v=20260629-rtl1"></script>
+</body>
+</html>

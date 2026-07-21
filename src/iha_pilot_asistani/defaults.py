@@ -1,0 +1,8 @@
+from __future__ import annotations
+
+
+DEFAULT_HOME_X = -156.0
+DEFAULT_HOME_Y = -42.0
+DEFAULT_HOME_ALTITUDE = 0.0
+DEFAULT_HOME_LABEL = "Kenar Operasyon Pedi"
+DEFAULT_MAX_DISTANCE_FROM_HOME_M = 420.0

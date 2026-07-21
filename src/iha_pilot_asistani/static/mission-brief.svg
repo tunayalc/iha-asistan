@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 506" role="img" aria-label="Saha krokisi">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#cfd8dd" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7faf9"/>
+      <stop offset="1" stop-color="#e7eef0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#1b2b31" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="506" rx="18" fill="url(#paper)"/>
+  <rect x="18" y="18" width="864" height="470" rx="14" fill="url(#grid)" opacity="0.76"/>
+
+  <g opacity="0.72" fill="none" stroke="#9eb3bb" stroke-width="2">
+    <path d="M92 420C174 342 178 246 272 214C382 176 476 226 572 170C650 125 716 95 815 108"/>
+    <path d="M56 318C151 274 241 298 328 258C420 216 508 105 626 92"/>
+    <path d="M176 468C228 410 303 378 396 376C489 374 557 335 612 282C660 236 716 220 834 234"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#273b44" stroke-width="3" filter="url(#softShadow)">
+    <rect x="46" y="42" width="214" height="68" rx="10"/>
+    <rect x="620" y="358" width="220" height="82" rx="10"/>
+  </g>
+  <text x="68" y="72" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#253842">SAHA KROKISI</text>
+  <text x="68" y="94" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#667982">Sıkı ilçe · 30 m · 100 m</text>
+
+  <g transform="translate(640 380)">
+    <text x="0" y="0" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#667982">KURAL IZLERI</text>
+    <rect x="0" y="17" width="166" height="9" rx="4.5" fill="#dfe7ea"/>
+    <rect x="0" y="17" width="112" height="9" rx="4.5" fill="#24704c"/>
+    <rect x="0" y="39" width="166" height="9" rx="4.5" fill="#dfe7ea"/>
+    <rect x="0" y="39" width="66" height="9" rx="4.5" fill="#b87317"/>
+  </g>
+
+  <circle cx="450" cy="255" r="168" fill="#147d83" opacity="0.07" stroke="#147d83" stroke-width="4"/>
+  <circle cx="450" cy="255" r="106" fill="none" stroke="#147d83" stroke-width="2" stroke-dasharray="9 9" opacity="0.45"/>
+  <circle cx="450" cy="255" r="42" fill="none" stroke="#147d83" stroke-width="2" stroke-dasharray="5 7" opacity="0.52"/>
+
+  <g fill="#b43d3d" opacity="0.14" stroke="#b43d3d" stroke-width="4">
+    <circle cx="611" cy="190" r="38"/>
+    <rect x="318" y="128" width="86" height="118" rx="8"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#8f2d2d">
+    <text x="566" y="145">SAĞLIK</text>
+    <text x="332" y="113">EĞİTİM</text>
+  </g>
+
+  <path d="M188 380L300 320L392 330L450 255L558 230" fill="none" stroke="#0b5960" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 380L300 320L392 330L450 255L558 230" fill="none" stroke="#eaf7f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 12"/>
+
+  <g fill="#f4fbfb" stroke="#0b5960" stroke-width="5">
+    <circle cx="188" cy="380" r="15"/>
+    <circle cx="300" cy="320" r="11"/>
+    <circle cx="392" cy="330" r="11"/>
+    <circle cx="558" cy="230" r="13"/>
+  </g>
+
+  <g transform="translate(450 255)" filter="url(#softShadow)">
+    <circle r="28" fill="#7b6332" opacity="0.18"/>
+    <path d="M-58 -8H58V8H-58zM-8 -58H8V58H-8z" fill="#22343c"/>
+    <rect x="-24" y="-14" width="48" height="28" rx="8" fill="#147d83" stroke="#f5fbfb" stroke-width="3"/>
+    <path d="M24 0l27 -12v24z" fill="#f5fbfb"/>
+    <g fill="#f7faf9" stroke="#22343c" stroke-width="3">
+      <circle cx="-58" cy="-8" r="14"/>
+      <circle cx="58" cy="-8" r="14"/>
+      <circle cx="-8" cy="-58" r="14"/>
+      <circle cx="-8" cy="58" r="14"/>
+    </g>
+  </g>
+
+  <g transform="translate(164 198)" opacity="0.95">
+    <circle r="42" fill="#ffffff" stroke="#273b44" stroke-width="3"/>
+    <path d="M0 -28L8 -5L28 0L8 5L0 28L-8 5L-28 0L-8 -5z" fill="#b87317"/>
+    <text x="-38" y="64" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#273b44">HOME</text>
+  </g>
+
+  <g stroke="#273b44" stroke-width="2" opacity="0.34">
+    <path d="M34 34H164"/>
+    <path d="M34 472H164"/>
+    <path d="M736 34H866"/>
+    <path d="M736 472H866"/>
+  </g>
+</svg>

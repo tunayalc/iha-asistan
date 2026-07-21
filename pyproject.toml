@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iha-pilot-asistani"
+version = "0.1.0"
+description = "Qwen Cloud destekli, güvenlik sözleşmeli ve sürü görev yetenekli İHA pilot asistanı simülasyonu."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "openpyxl>=3.1",
+    "openai>=1.68",
+    "pydantic>=2.8",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "typer>=0.12",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+]
+
+[project.scripts]
+iha = "iha_pilot_asistani.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+iha_pilot_asistani = ["static/*.html", "static/*.css", "static/*.js", "static/*.png", "static/*.svg", "static/vendor/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
