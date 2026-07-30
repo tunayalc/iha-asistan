@@ -143,5 +143,4 @@ docs/           Kurulum, prompt havuzu, doğrulama ve raporlar
 scripts/        Teslim, kanıt ve opsiyonel PDF rapor üretim yardımcıları
 ```
 
-Bu açık kaynak kopyaya API anahtarları, çalışma kayıtları, geçici kanıtlar ve
-video dosyaları dahil edilmez.
+
